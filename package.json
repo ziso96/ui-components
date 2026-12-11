@@ -1,0 +1,11 @@
+{
+  "name": "ui-components-vanilla",
+  "version": "1.0.0",
+  "description": "Framework-free, accessible UI kit: tabs, accordion, modal, toast, dropdown, lightbox and more in two files.",
+  "license": "MIT",
+  "author": "Zülfü İsayev (https://zulfu.bulud.site)",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "vitest run" },
+  "devDependencies": { "jsdom": "^25.0.0", "vitest": "^2.1.0" }
+}

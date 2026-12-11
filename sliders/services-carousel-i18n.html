@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Services - Swiper Slider</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0e0e10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .swiper-wrapper-outer {
+    position: relative;
+    width: 1100px;
+    max-width: 94vw;
+  }
+
+  .swiper-viewport {
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .swiper-track {
+    display: flex;
+    gap: 22px;
+    transition: transform 0.45s cubic-bezier(.25,.8,.25,1);
+  }
+
+  .card {
+    flex: 0 0 calc((100% - 2 * 22px) / 3); /* 3 cards visible at once */
+    min-height: 260px;
+    border-radius: 14px;
+    padding: 30px 26px;
+    background: linear-gradient(160deg, #1c1c20, #26262c);
+    border: 1px solid rgba(255,255,255,0.06);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+
+  /* Canvas added by JS on hover: background network effect */
+  .card-network {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .card__icon,
+  .card h3,
+  .card p {
+    position: relative;
+    z-index: 1;
+  }
+
+  .card__icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    background: rgba(255,209,102,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: #ffd166;
+    margin-bottom: 20px;
+  }
+
+  .card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+    line-height: 1.35;
+    color: #fff;
+  }
+
+  .card p {
+    font-size: 0.9rem;
+    color: #b8b8bf;
+    line-height: 1.55;
+  }
+
+  /* Navigation arrows */
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 1.2rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    backdrop-filter: blur(4px);
+  }
+  .prev-btn { left: -22px; }
+  .next-btn { right: -22px; }
+  .nav-btn:disabled {
+    opacity: 0.25;
+    cursor: default;
+  }
+
+  /* Dots */
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 26px;
+    flex-wrap: wrap;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    cursor: pointer;
+  }
+  .dot.active { background: #ffd166; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .card { flex: 0 0 calc((100% - 22px) / 2); }
+  }
+  @media (max-width: 600px) {
+    .card { flex: 0 0 100%; }
+    .prev-btn { left: 0; }
+    .next-btn { right: 0; }
+  }
+</style>
+</head>
+<body>
+<a href="../" style="position:fixed;top:12px;left:12px;z-index:9999;font:14px system-ui,sans-serif;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;text-decoration:none">← ui-components</a>
+
+<div class="swiper-wrapper-outer">
+  <div class="swiper-viewport">
+    <div class="swiper-track" id="swiperTrack">
+
+      <div class="card">
+        <div class="card__icon"><i class="fas fa-sitemap"></i></div>
+        <h3 data-key="ecosystem_architecture_strategy_title">Ecosystem Architecture &amp; Strategy</h3>
+        <p data-key="ecosystem_architecture_strategy_desc">We design and implement robust digital ecosystems tailored to your enterprise's unique goals.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__icon"><i class="fas fa-bullhorn"></i></div>
+        <h3 data-key="integrated_marketing_campaigns_title">Integrated Marketing Campaigns</h3>
+        <p data-key="integrated_marketing_campaigns_desc">Strategic marketing initiatives that amplify brand presence and engage target audiences effectively.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__icon"><i class="fas fa-chart-line"></i></div>
+        <h3 data-key="investor_relations_engagement_title">Investor Relations &amp; Engagement</h3>
+        <p data-key="investor_relations_engagement_desc">Exclusive programs and events fostering strong partnerships with high-level investors and stakeholders.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__icon"><i class="fas fa-code"></i></div>
+        <h3 data-key="custom_software_development_title">Custom Software Development</h3>
+        <p data-key="custom_software_development_desc">Development of software solutions of any complexity, tailored to meet specific business requirements while ensuring high performance, security, scalability, and long-term reliability.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__icon"><i class="fas fa-mobile-alt"></i></div>
+        <h3 data-key="digital_platforms_mobile_applications_title">Digital Platforms &amp; Mobile Applications</h3>
+        <p data-key="digital_platforms_mobile_applications_desc">Design and development of modern digital platforms and mobile applications that deliver seamless user experiences across web and mobile environments.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__icon"><i class="fas fa-globe"></i></div>
+        <h3 data-key="website_development_it_services_title">Website Development &amp; IT Services</h3>
+        <p data-key="website_development_it_services_desc">Creation of professional websites and delivery of comprehensive IT services, ensuring secure, reliable, and efficient digital infrastructure for organizations of all sizes.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__icon"><i class="fas fa-cubes"></i></div>
+        <h3 data-key="frontend_backend_development_title">Frontend &amp; Backend Development</h3>
+        <p data-key="frontend_backend_development_desc">Development of robust frontend interfaces and powerful backend architectures using modern technologies to build scalable, secure, and high-performance digital solutions.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__icon"><i class="fas fa-database"></i></div>
+        <h3 data-key="information_systems_title">Information Systems</h3>
+        <p data-key="information_systems_desc">Design, implementation, integration, and technical maintenance of information systems that optimize business processes and improve operational efficiency.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__icon"><i class="fas fa-share-alt"></i></div>
+        <h3 data-key="digital_ecosystem_development_title">Digital Ecosystem Development</h3>
+        <p data-key="digital_ecosystem_development_desc">Development and management of large-scale digital ecosystems that connect users, services, and business operations within a unified and intelligent digital environment.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__icon"><i class="fas fa-clipboard-check"></i></div>
+        <h3 data-key="it_consulting_technology_audits_title">IT Consulting &amp; Technology Audits</h3>
+        <p data-key="it_consulting_technology_audits_desc">Provision of strategic IT consulting services, technology assessments, infrastructure evaluations, and digital transformation roadmaps to support informed business decisions.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__icon"><i class="fas fa-lightbulb"></i></div>
+        <h3 data-key="marketing_consulting_strategy_title">Marketing Consulting &amp; Strategy</h3>
+        <p data-key="marketing_consulting_strategy_desc">Development of marketing strategies, brand positioning, digital promotion plans, and consulting services that strengthen market presence and accelerate business growth.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__icon"><i class="fas fa-calendar-check"></i></div>
+        <h3 data-key="event_technology_management_title">Event Technology &amp; Management</h3>
+        <p data-key="event_technology_management_desc">Organization, technical support, and management of concerts, forums, exhibitions, conferences, festivals, and other large-scale events through modern digital technologies and integrated event solutions.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__icon"><i class="fas fa-tasks"></i></div>
+        <h3 data-key="project_management_digital_transformation_title">Project Management &amp; Digital Transformation</h3>
+        <p data-key="project_management_digital_transformation_desc">End-to-end project management and digital transformation services, helping organizations modernize operations, implement innovative technologies, and achieve sustainable business growth.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <button class="nav-btn prev-btn" id="prevBtn">&#10094;</button>
+  <button class="nav-btn next-btn" id="nextBtn">&#10095;</button>
+
+  <div class="dots" id="dotsContainer"></div>
+</div>
+
+<script>
+  /* ============================================================
+   * Swiper slider logic
+   * ============================================================ */
+  const track = document.getElementById('swiperTrack');
+  const cards = document.querySelectorAll('.card');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const dotsContainer = document.getElementById('dotsContainer');
+
+  let visibleCount = getVisibleCount();
+  let currentIndex = 0;
+
+  function getVisibleCount() {
+    const w = window.innerWidth;
+    if (w <= 600) return 1;
+    if (w <= 900) return 2;
+    return 3;
+  }
+
+  function getMaxIndex() {
+    return Math.max(0, cards.length - visibleCount);
+  }
+
+  function buildDots() {
+    dotsContainer.innerHTML = '';
+    const totalDots = getMaxIndex() + 1;
+    for (let i = 0; i < totalDots; i++) {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if (i === currentIndex) dot.classList.add('active');
+      dot.addEventListener('click', () => {
+        currentIndex = i;
+        updateSlider();
+      });
+      dotsContainer.appendChild(dot);
+    }
+  }
+
+  function updateSlider() {
+    const cardWidth = cards[0].getBoundingClientRect().width;
+    const gap = 22;
+    const offset = currentIndex * (cardWidth + gap);
+    track.style.transform = `translateX(-${offset}px)`;
+
+    prevBtn.disabled = currentIndex === 0;
+    nextBtn.disabled = currentIndex >= getMaxIndex();
+
+    document.querySelectorAll('.dot').forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentIndex);
+    });
+  }
+
+  prevBtn.addEventListener('click', () => {
+    if (currentIndex > 0) {
+      currentIndex--;
+      updateSlider();
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (currentIndex < getMaxIndex()) {
+      currentIndex++;
+      updateSlider();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    visibleCount = getVisibleCount();
+    currentIndex = Math.min(currentIndex, getMaxIndex());
+    buildDots();
+    updateSlider();
+  });
+
+  buildDots();
+  updateSlider();
+
+  /* ============================================================
+   * Card hover network effect.
+   * On hover a canvas is created over the card; small particles
+   * are joined by lines into a network effect.
+   * ============================================================ */
+  function initCardHoverNetwork() {
+    document.querySelectorAll(".card, .stat-card").forEach((card) => {
+      if (card.dataset.networkBound) return;
+      card.dataset.networkBound = "1";
+
+      let canvas, ctx, w, h, particles, raf;
+
+      card.addEventListener("mouseenter", () => {
+        if (!canvas) {
+          canvas = document.createElement("canvas");
+          canvas.className = "card-network";
+          card.prepend(canvas);
+          ctx = canvas.getContext("2d");
+        }
+
+        w = canvas.width = card.clientWidth;
+        h = canvas.height = card.clientHeight;
+        particles = Array.from({ length: 16 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+        }));
+
+        const draw = () => {
+          if (!card.matches(":hover")) {
+            ctx.clearRect(0, 0, w, h);
+            return;
+          }
+          ctx.clearRect(0, 0, w, h);
+          particles.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > w) p.vx *= -1;
+            if (p.y < 0 || p.y > h) p.vy *= -1;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
+            ctx.fillStyle = "#d4af37";
+            ctx.fill();
+          });
+          for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+              const dx = particles[i].x - particles[j].x;
+              const dy = particles[i].y - particles[j].y;
+              const d = Math.sqrt(dx * dx + dy * dy);
+              if (d < 90) {
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(particles[j].x, particles[j].y);
+                ctx.strokeStyle = "rgba(212,175,55,.25)";
+                ctx.stroke();
+              }
+            }
+          }
+          raf = requestAnimationFrame(draw);
+        };
+        draw();
+      });
+
+      card.addEventListener("mouseleave", () => {
+        cancelAnimationFrame(raf);
+        if (ctx) ctx.clearRect(0, 0, w, h);
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", initCardHoverNetwork);
+  // DOMContentLoaded may already have fired (the script is at the end), so call it directly as well
+  initCardHoverNetwork();
+</script>
+
+</body>
+</html>

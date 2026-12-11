@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<title>Hero slider example</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #1c1c1e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  .slider-wrapper {
+    position: relative;
+    width: 700px;
+    max-width: 95vw;
+    height: 420px;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  }
+
+  .slider-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+  }
+
+  .slide {
+    min-width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: #fff;
+  }
+
+  /* 1) Image-only slide */
+  .slide.img-only img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* 2) Text-only slide */
+  .slide.text-only {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    flex-direction: column;
+    text-align: center;
+    padding: 40px;
+  }
+  .slide.text-only h2 { font-size: 2rem; margin-bottom: 15px; }
+  .slide.text-only p { font-size: 1.1rem; opacity: 0.9; max-width: 500px; }
+
+  /* 3) Image and text side by side */
+  .slide.img-text {
+    background: #2c2c2e;
+  }
+  .slide.img-text .half-img {
+    width: 50%;
+    height: 100%;
+  }
+  .slide.img-text .half-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .slide.img-text .half-text {
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px;
+  }
+  .slide.img-text .half-text h2 { font-size: 1.6rem; margin-bottom: 12px; color: #ffd166; }
+  .slide.img-text .half-text p { font-size: 1rem; line-height: 1.5; color: #ddd; }
+
+  /* 4) Background image with text on top */
+  .slide.bg-overlay {
+    background-size: cover;
+    background-position: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 40px;
+  }
+  .slide.bg-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+  }
+  .slide.bg-overlay .overlay-content {
+    position: relative;
+    z-index: 2;
+  }
+  .slide.bg-overlay h2 { font-size: 2.2rem; margin-bottom: 10px; text-shadow: 0 2px 6px rgba(0,0,0,0.6); }
+  .slide.bg-overlay p { font-size: 1.1rem; text-shadow: 0 2px 6px rgba(0,0,0,0.6); }
+
+  /* Navigation arrows */
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: #fff;
+    font-size: 1.6rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    backdrop-filter: blur(4px);
+    transition: background 0.2s;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.4); }
+  .prev-btn { left: 15px; }
+  .next-btn { right: 15px; }
+
+  /* Dots */
+  .dots {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .dot.active { background: #fff; }
+</style>
+</head>
+<body>
+<a href="../" style="position:fixed;top:12px;left:12px;z-index:9999;font:14px system-ui,sans-serif;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;text-decoration:none">← ui-components</a>
+
+<div class="slider-wrapper">
+  <div class="slider-track" id="sliderTrack">
+
+    <!-- Slide 1: image only -->
+    <div class="slide img-only">
+      <img src="https://picsum.photos/id/1015/700/420" alt="Image 1">
+    </div>
+
+    <!-- Slide 2: text only -->
+    <div class="slide text-only">
+      <h2>Welcome!</h2>
+      <p>This slide has only text, on a colourful gradient and with no image.</p>
+    </div>
+
+    <!-- Slide 3: image and text side by side -->
+    <div class="slide img-text">
+      <div class="half-img">
+        <img src="https://picsum.photos/id/1025/400/420" alt="Image 3">
+      </div>
+      <div class="half-text">
+        <h2>Image and text together</h2>
+        <p>An image on the left and a matching description on the right.</p>
+      </div>
+    </div>
+
+    <!-- Slide 4: background image with text -->
+    <div class="slide bg-overlay" style="background-image: url('https://picsum.photos/id/1043/700/420');">
+      <div class="overlay-content">
+        <h2>Text over a background image</h2>
+        <p>The image is used as the background, with text written over it.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="nav-btn prev-btn" onclick="changeSlide(-1)">&#10094;</button>
+  <button class="nav-btn next-btn" onclick="changeSlide(1)">&#10095;</button>
+
+  <div class="dots" id="dotsContainer"></div>
+</div>
+
+<script>
+  const track = document.getElementById('sliderTrack');
+  const slides = document.querySelectorAll('.slide');
+  const dotsContainer = document.getElementById('dotsContainer');
+  let currentIndex = 0;
+
+  // Create the dots
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.classList.add('dot');
+    if (i === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => goToSlide(i));
+    dotsContainer.appendChild(dot);
+  });
+  const dots = document.querySelectorAll('.dot');
+
+  function updateSlider() {
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
+  }
+
+  function changeSlide(direction) {
+    currentIndex = (currentIndex + direction + slides.length) % slides.length;
+    updateSlider();
+  }
+
+  function goToSlide(index) {
+    currentIndex = index;
+    updateSlider();
+  }
+
+  // Autoplay (optional: delete the line below to turn it off)
+  setInterval(() => changeSlide(1), 4000);
+</script>
+
+</body>
+</html>

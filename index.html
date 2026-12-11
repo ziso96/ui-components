@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ui-components — framework-free UI kit</title>
+<link rel="stylesheet" href="assets/ui.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 "Segoe UI", system-ui, sans-serif; background: var(--ui-bg); color: var(--ui-text); }
+  a { color: var(--ui-accent); }
+  .top { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: var(--ui-surface); border-bottom: 1px solid var(--ui-line); }
+  .top strong { margin-right: auto; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { font-size: 32px; margin: 0 0 6px; }
+  .lead { color: var(--ui-muted); margin: 0 0 24px; max-width: 680px; }
+  /* The component menu sticks below the header; the current section is highlighted. */
+  .toc { position: sticky; top: var(--top-h, 57px); z-index: 90; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 -20px 32px; padding: 10px 20px; background: color-mix(in srgb, var(--ui-bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid transparent; transition: border-color var(--ui-speed); }
+  .toc.is-stuck { border-bottom-color: var(--ui-line); }
+  .toc a { font-size: 13px; padding: 3px 10px; border: 1px solid var(--ui-line); border-radius: 999px; text-decoration: none; background: var(--ui-surface); transition: background var(--ui-speed), color var(--ui-speed); }
+  .toc a.is-active { background: var(--ui-accent); border-color: var(--ui-accent); color: var(--ui-accent-text); }
+  @media (max-width: 720px) { .toc { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .toc a { flex: none; } }
+  section { background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: var(--ui-radius); padding: 22px; margin-bottom: 20px; scroll-margin-top: 140px; }
+  section h2 { margin: 0 0 4px; font-size: 20px; }
+  section > p.note { margin: 0 0 16px; color: var(--ui-muted); font-size: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .sliders a { display: block; padding: 14px; border: 1px solid var(--ui-line); border-radius: 10px; text-decoration: none; color: var(--ui-text); }
+  .sliders a:hover { border-color: var(--ui-accent); }
+  .sliders span { display: block; color: var(--ui-muted); font-size: 13px; margin-top: 4px; }
+  .back { font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="ui-progress" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="back" href="../">← All projects</a>
+  <strong>ui-components</strong>
+  <label class="ui-switch"><input type="checkbox" data-ui="theme" aria-label="Dark mode"><span></span> Dark</label>
+</header>
+
+<div class="wrap">
+  <h1>ui-components</h1>
+  <p class="lead">A framework-free UI kit: 16 accessible components in plain HTML, CSS and JavaScript. Two files, <code>ui.css</code> and <code>ui.js</code> (no dependencies), keyboard support, ARIA roles, dark mode and <code>prefers-reduced-motion</code>.</p>
+
+  <nav class="toc" aria-label="Components">
+    <a href="#tabs">Tabs</a><a href="#accordion">Accordion</a><a href="#modal">Modal</a><a href="#toast">Toast</a>
+    <a href="#tooltip">Tooltip</a><a href="#dropdown">Dropdown</a><a href="#lightbox">Lightbox</a><a href="#pricing">Pricing toggle</a>
+    <a href="#counter">Counters</a><a href="#copy">Copy button</a><a href="#theme">Theme switch</a><a href="#scroll">Scroll progress &amp; back to top</a>
+    <a href="#sliders">Sliders &amp; carousels</a>
+  </nav>
+
+  <section id="tabs">
+    <h2>Tabs</h2>
+    <p class="note">Arrow keys, Home and End move between tabs.</p>
+    <div data-ui="tabs">
+      <div class="ui-tabs__list">
+        <button class="ui-tabs__tab">Overview</button>
+        <button class="ui-tabs__tab">Features</button>
+        <button class="ui-tabs__tab">Pricing</button>
+      </div>
+      <div class="ui-tabs__panel">Tabs organise related content without leaving the page.</div>
+      <div class="ui-tabs__panel">Accessible roles, roving tabindex and a <code>ui:tab</code> event.</div>
+      <div class="ui-tabs__panel">Free and open source under the MIT license.</div>
+    </div>
+  </section>
+
+  <section id="accordion">
+    <h2>Accordion</h2>
+    <p class="note">Smooth height animation with CSS grid. Add <code>data-single</code> to keep only one item open.</p>
+    <div class="ui-accordion" data-ui="accordion" data-single>
+      <div class="ui-accordion__item">
+        <button class="ui-accordion__head" aria-expanded="true">Do I need a framework?</button>
+        <div class="ui-accordion__body"><div>No. Include <code>ui.css</code> and <code>ui.js</code>, then add the markup.</div></div>
+      </div>
+      <div class="ui-accordion__item">
+        <button class="ui-accordion__head">Is it accessible?</button>
+        <div class="ui-accordion__body"><div>Buttons with <code>aria-expanded</code> and <code>aria-controls</code>, full keyboard support.</div></div>
+      </div>
+      <div class="ui-accordion__item">
+        <button class="ui-accordion__head">Can I theme it?</button>
+        <div class="ui-accordion__body"><div>Yes, every colour, radius and speed is a CSS variable.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="modal">
+    <h2>Modal</h2>
+    <p class="note">Built on the native <code>&lt;dialog&gt;</code>: focus trapping and Esc for free; closes on a backdrop click.</p>
+    <button class="ui-btn ui-btn--primary" data-ui-open="demo-modal">Open modal</button>
+    <dialog class="ui-modal" id="demo-modal" aria-labelledby="demo-modal-title">
+      <div class="ui-modal__head"><h3 id="demo-modal-title">Delete project?</h3><button class="ui-close" data-ui-close aria-label="Close">×</button></div>
+      <div class="ui-modal__body">This is a demo. Nothing will be deleted.</div>
+      <div class="ui-modal__foot">
+        <button class="ui-btn" data-ui-close value="cancel">Cancel</button>
+        <button class="ui-btn ui-btn--primary" data-ui-close value="ok" onclick="UI.toast('Confirmed', { type: 'success' })">Confirm</button>
+      </div>
+    </dialog>
+  </section>
+
+  <section id="toast">
+    <h2>Toast notifications</h2>
+    <p class="note"><code>UI.toast(message, { type, timeout })</code>, announced to screen readers.</p>
+    <div class="row">
+      <button class="ui-btn" onclick="UI.toast('Profile saved', { type: 'success' })">Success</button>
+      <button class="ui-btn" onclick="UI.toast('Something went wrong', { type: 'error' })">Error</button>
+      <button class="ui-btn" onclick="UI.toast('Your session expires in 5 minutes', { type: 'warning' })">Warning</button>
+      <button class="ui-btn" onclick="UI.toast('New version available')">Info</button>
+    </div>
+  </section>
+
+  <section id="tooltip">
+    <h2>Tooltip</h2>
+    <p class="note">Pure CSS, shown on hover and keyboard focus.</p>
+    <div class="row">
+      <button class="ui-btn" data-tooltip="Saves your changes">Save</button>
+      <button class="ui-btn" data-tooltip="Shortcut: Ctrl + K">Search</button>
+    </div>
+  </section>
+
+  <section id="dropdown">
+    <h2>Dropdown menu</h2>
+    <p class="note">Arrow keys move between items, Esc closes; a click outside closes. Fires <code>ui:select</code>.</p>
+    <div class="ui-dropdown" data-ui="dropdown" id="demo-dropdown">
+      <button class="ui-btn">Actions ▾</button>
+      <ul class="ui-dropdown__menu">
+        <li><button class="ui-dropdown__item" data-value="edit">Edit</button></li>
+        <li><button class="ui-dropdown__item" data-value="duplicate">Duplicate</button></li>
+        <li><button class="ui-dropdown__item" data-value="archive">Archive</button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="lightbox">
+    <h2>Lightbox gallery</h2>
+    <p class="note">Click a photo; use the arrow keys or buttons, and Esc to close.</p>
+    <div class="ui-gallery" data-ui="lightbox">
+      <a href="https://picsum.photos/id/1015/1200/800"><img src="https://picsum.photos/id/1015/300/225" alt="River valley" loading="lazy"></a>
+      <a href="https://picsum.photos/id/1025/1200/800"><img src="https://picsum.photos/id/1025/300/225" alt="Dog in a blanket" loading="lazy"></a>
+      <a href="https://picsum.photos/id/1043/1200/800"><img src="https://picsum.photos/id/1043/300/225" alt="Forest road" loading="lazy"></a>
+      <a href="https://picsum.photos/id/1067/1200/800"><img src="https://picsum.photos/id/1067/300/225" alt="City at night" loading="lazy"></a>
+    </div>
+  </section>
+
+  <section id="pricing" data-ui="pricing">
+    <h2>Pricing toggle</h2>
+    <p class="note">Switches every price on the card between monthly and yearly values.</p>
+    <label class="ui-switch"><input type="checkbox"><span></span> Yearly billing (2 months free)</label>
+    <div class="ui-pricing">
+      <div class="ui-price"><h4>Starter</h4><div class="ui-price__amount" data-monthly="9 ₼" data-yearly="90 ₼">9 ₼<small data-period data-monthly-label=" / month" data-yearly-label=" / year"> / month</small></div></div>
+      <div class="ui-price ui-price--featured"><h4>Pro</h4><div class="ui-price__amount" data-monthly="29 ₼" data-yearly="290 ₼">29 ₼<small data-period data-monthly-label=" / month" data-yearly-label=" / year"> / month</small></div></div>
+      <div class="ui-price"><h4>Team</h4><div class="ui-price__amount" data-monthly="79 ₼" data-yearly="790 ₼">79 ₼<small data-period data-monthly-label=" / month" data-yearly-label=" / year"> / month</small></div></div>
+    </div>
+  </section>
+
+  <section id="counter">
+    <h2>Animated counters</h2>
+    <p class="note">Count up once they scroll into view (IntersectionObserver); instant with reduced motion.</p>
+    <div class="ui-stats">
+      <div class="ui-stat"><b data-ui="counter" data-to="420" data-suffix="+">420+</b>partner stores</div>
+      <div class="ui-stat"><b data-ui="counter" data-to="250000" data-suffix="+">250000+</b>warranties</div>
+      <div class="ui-stat"><b data-ui="counter" data-to="16">16</b>components</div>
+    </div>
+  </section>
+
+  <section id="copy">
+    <h2>Copy button</h2>
+    <p class="note"><code>data-copy="text"</code> or <code>data-copy-target="#id"</code>.</p>
+    <div class="ui-code"><code id="install-cmd">&lt;script src="assets/ui.js" defer&gt;&lt;/script&gt;</code><button class="ui-btn" data-copy-target="#install-cmd">Copy</button></div>
+  </section>
+
+  <section id="theme">
+    <h2>Theme switch</h2>
+    <p class="note">Follows the system theme until the user chooses; the choice is remembered. The switch in the header is the same component.</p>
+    <label class="ui-switch"><input type="checkbox" data-ui="theme" aria-label="Dark mode"><span></span> Dark mode</label>
+  </section>
+
+  <section id="scroll">
+    <h2>Scroll progress &amp; back to top</h2>
+    <p class="note">The thin bar at the top of the page and the ↑ button bottom right. Add <code>.ui-progress</code> and <code>.ui-totop</code>.</p>
+  </section>
+
+  <section id="sliders">
+    <h2>Sliders &amp; carousels</h2>
+    <p class="note">Stand-alone demos, each in one HTML file.</p>
+    <div class="sliders">
+      <a href="sliders/hero-slider.html">Hero slider<span>Image, text, split and overlay slides</span></a>
+      <a href="sliders/card-carousel.html">Card carousel<span>Swiper-style multi-card track</span></a>
+      <a href="sliders/services-carousel.html">Services carousel<span>Icon cards with descriptions</span></a>
+      <a href="sliders/services-carousel-i18n.html">Services carousel (i18n)<span>Same, with translation keys</span></a>
+    </div>
+  </section>
+</div>
+
+<button class="ui-totop" aria-label="Back to top">↑</button>
+<script src="assets/ui.js"></script>
+<script>
+  // Sticky menu: compute the offset so sections are not hidden under it, and highlight the section in view.
+  (() => {
+    const top = document.querySelector(".top");
+    const toc = document.querySelector(".toc");
+    const links = [...toc.querySelectorAll('a[href^="#"]')];
+    const root = document.documentElement;
+    const measure = () => {
+      root.style.setProperty("--top-h", top.offsetHeight + "px");
+      document.querySelectorAll("section[id]").forEach((s) => { s.style.scrollMarginTop = top.offsetHeight + toc.offsetHeight + 16 + "px"; });
+    };
+    measure();
+    addEventListener("resize", measure);
+    const setActive = (id) => links.forEach((a) => {
+      const on = a.getAttribute("href") === "#" + id;
+      a.classList.toggle("is-active", on);
+      if (on) { a.setAttribute("aria-current", "true"); a.scrollIntoView({ block: "nearest", inline: "nearest" }); } else a.removeAttribute("aria-current");
+    });
+    // A clicked link is highlighted at once (also right for side-by-side and bottom sections).
+    let lockUntil = 0;
+    links.forEach((a) => a.addEventListener("click", () => { lockUntil = Date.now() + 900; setActive(a.getAttribute("href").slice(1)); }));
+    const onScroll = () => {
+      toc.classList.toggle("is-stuck", toc.getBoundingClientRect().top <= top.offsetHeight + 1);
+      if (Date.now() < lockUntil) return;
+      const line = top.offsetHeight + toc.offsetHeight + 40;
+      // Of the sections above the line, the one closest to it (menu order may differ from page order).
+      let current = null, best = -Infinity;
+      links.forEach((a) => {
+        const s = document.querySelector(a.getAttribute("href"));
+        const y = s ? s.getBoundingClientRect().top : Infinity;
+        if (y <= line && y > best) { best = y; current = s.id; }
+      });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = links[links.length - 1].getAttribute("href").slice(1);
+      setActive(current);
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+<script>
+  document.getElementById("demo-dropdown").addEventListener("ui:select", (e) => UI.toast(`Selected: ${e.detail.value}`));
+</script>
+</body>
+</html>

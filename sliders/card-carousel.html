@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<title>Swiper-style card slider</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #101012;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 0;
+  }
+
+  .swiper-wrapper-outer {
+    position: relative;
+    width: 900px;
+    max-width: 92vw;
+  }
+
+  .swiper-viewport {
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .swiper-track {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.45s cubic-bezier(.25,.8,.25,1);
+  }
+
+  .card {
+    flex: 0 0 calc((100% - 40px) / 3); /* show 3 cards at a time */
+    height: 340px;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    color: #fff;
+    background: #232326;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+
+  /* 1) Image-only card */
+  .card.img-only img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* 2) Text-only card */
+  .card.text-only {
+    background: linear-gradient(150deg, #667eea, #764ba2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+  }
+  .card.text-only h3 { font-size: 1.3rem; margin-bottom: 10px; }
+  .card.text-only p { font-size: 0.9rem; opacity: 0.9; line-height: 1.4; }
+
+  /* 3) Image + text (image on top, text below) */
+  .card.img-text .card-img {
+    width: 100%;
+    height: 55%;
+  }
+  .card.img-text .card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .card.img-text .card-body {
+    padding: 16px;
+  }
+  .card.img-text h3 { font-size: 1.1rem; margin-bottom: 8px; color: #ffd166; }
+  .card.img-text p { font-size: 0.85rem; color: #ccc; line-height: 1.4; }
+
+  /* 4) Background image with text on top */
+  .card.bg-overlay {
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+  }
+  .card.bg-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.1) 60%);
+  }
+  .card.bg-overlay .overlay-content {
+    position: relative;
+    z-index: 2;
+  }
+  .card.bg-overlay h3 { font-size: 1.15rem; margin-bottom: 6px; }
+  .card.bg-overlay p { font-size: 0.85rem; opacity: 0.9; }
+
+  /* Navigation arrows */
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 1.3rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    backdrop-filter: blur(4px);
+    transition: background 0.2s;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.35); }
+  .prev-btn { left: -20px; }
+  .next-btn { right: -20px; }
+  .nav-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  /* Dots */
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .dot.active { background: #fff; }
+
+  /* Mobile: 1 card instead of 3 */
+  @media (max-width: 640px) {
+    .card { flex: 0 0 100%; }
+  }
+  @media (min-width: 641px) and (max-width: 900px) {
+    .card { flex: 0 0 calc((100% - 20px) / 2); }
+  }
+</style>
+</head>
+<body>
+<a href="../" style="position:fixed;top:12px;left:12px;z-index:9999;font:14px system-ui,sans-serif;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;text-decoration:none">← ui-components</a>
+
+<div class="swiper-wrapper-outer">
+  <div class="swiper-viewport">
+    <div class="swiper-track" id="swiperTrack">
+
+      <div class="card img-only">
+        <img src="https://picsum.photos/id/1015/400/340" alt="Image 1">
+      </div>
+
+      <div class="card text-only">
+        <h3>Text only</h3>
+        <p>This card has no image, just text on a coloured background.</p>
+      </div>
+
+      <div class="card img-text">
+        <div class="card-img">
+          <img src="https://picsum.photos/id/1025/400/200" alt="Image 2">
+        </div>
+        <div class="card-body">
+          <h3>Image and text</h3>
+          <p>An image on top, with a short matching description below.</p>
+        </div>
+      </div>
+
+      <div class="card bg-overlay" style="background-image:url('https://picsum.photos/id/1043/400/340');">
+        <div class="overlay-content">
+          <h3>Background image + text</h3>
+          <p>The image is the background and the text sits on top of it.</p>
+        </div>
+      </div>
+
+      <div class="card img-only">
+        <img src="https://picsum.photos/id/1067/400/340" alt="Image 3">
+      </div>
+
+      <div class="card text-only">
+        <h3>Another text card</h3>
+        <p>Another text-only example with a different colour scheme.</p>
+      </div>
+
+      <div class="card bg-overlay" style="background-image:url('https://picsum.photos/id/1074/400/340');">
+        <div class="overlay-content">
+          <h3>Son Kart</h3>
+          <p>A heading and short text over a background image.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <button class="nav-btn prev-btn" id="prevBtn">&#10094;</button>
+  <button class="nav-btn next-btn" id="nextBtn">&#10095;</button>
+
+  <div class="dots" id="dotsContainer"></div>
+</div>
+
+<script>
+  const track = document.getElementById('swiperTrack');
+  const cards = document.querySelectorAll('.card');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const dotsContainer = document.getElementById('dotsContainer');
+
+  let visibleCount = getVisibleCount();
+  let currentIndex = 0;
+
+  function getVisibleCount() {
+    const w = window.innerWidth;
+    if (w <= 640) return 1;
+    if (w <= 900) return 2;
+    return 3;
+  }
+
+  function getMaxIndex() {
+    return Math.max(0, cards.length - visibleCount);
+  }
+
+  function buildDots() {
+    dotsContainer.innerHTML = '';
+    const totalDots = getMaxIndex() + 1;
+    for (let i = 0; i < totalDots; i++) {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if (i === currentIndex) dot.classList.add('active');
+      dot.addEventListener('click', () => {
+        currentIndex = i;
+        updateSlider();
+      });
+      dotsContainer.appendChild(dot);
+    }
+  }
+
+  function updateSlider() {
+    const cardWidth = cards[0].getBoundingClientRect().width;
+    const gap = 20;
+    const offset = currentIndex * (cardWidth + gap);
+    track.style.transform = `translateX(-${offset}px)`;
+
+    prevBtn.disabled = currentIndex === 0;
+    nextBtn.disabled = currentIndex >= getMaxIndex();
+
+    document.querySelectorAll('.dot').forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentIndex);
+    });
+  }
+
+  prevBtn.addEventListener('click', () => {
+    if (currentIndex > 0) {
+      currentIndex--;
+      updateSlider();
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (currentIndex < getMaxIndex()) {
+      currentIndex++;
+      updateSlider();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    visibleCount = getVisibleCount();
+    currentIndex = Math.min(currentIndex, getMaxIndex());
+    buildDots();
+    updateSlider();
+  });
+
+  buildDots();
+  updateSlider();
+</script>
+
+</body>
+</html>
