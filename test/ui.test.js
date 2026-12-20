@@ -110,6 +110,23 @@ describe("toast", () => {
     expect(document.querySelector(".ui-toast")).toBeNull();
   });
 
+  it("waits while the pointer is on the toast", () => {
+    vi.useFakeTimers();
+    mount("");
+    window.UI.toast("Read me", { timeout: 1000 });
+    const el = document.querySelector(".ui-toast");
+    vi.advanceTimersByTime(600);
+    el.dispatchEvent(new MouseEvent("mouseenter"));
+    vi.advanceTimersByTime(5000);
+    expect(document.querySelector(".ui-toast")).toBe(el);
+    el.dispatchEvent(new MouseEvent("mouseleave"));
+    vi.advanceTimersByTime(300);
+    expect(el.classList.contains("is-leaving")).toBe(false);
+    vi.advanceTimersByTime(400);
+    expect(document.querySelector(".ui-toast")).toBeNull();
+    vi.useRealTimers();
+  });
+
   it("uses role=alert for errors and escapes HTML", () => {
     mount("");
     window.UI.toast("<img src=x onerror=alert(1)>", { type: "error", timeout: 0 });

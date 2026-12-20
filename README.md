@@ -44,6 +44,7 @@ Components start automatically. After adding HTML dynamically, call `UI.init(con
 - Full keyboard support; focus returns to the trigger after closing.
 - `prefers-reduced-motion` disables animations.
 - Toast text is inserted as text, never as HTML.
+- A toast does not disappear while the pointer or keyboard focus is on it.
 
 ## Theming
 

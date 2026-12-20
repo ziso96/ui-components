@@ -106,12 +106,33 @@
     close.textContent = "×";
     el.append(msg, close);
     box.append(el);
+    let timer = 0;
+    let left = timeout;
+    let startedAt = 0;
     const remove = () => {
+      clearTimeout(timer);
       el.classList.add("is-leaving");
       setTimeout(() => el.remove(), 220);
     };
     close.addEventListener("click", remove);
-    if (timeout > 0) setTimeout(remove, timeout);
+    if (timeout > 0) {
+      // Wait while the pointer or keyboard focus is on the toast, so there is time to read it.
+      const resume = () => {
+        clearTimeout(timer);
+        startedAt = Date.now();
+        timer = setTimeout(remove, left);
+      };
+      const pause = () => {
+        clearTimeout(timer);
+        left = Math.max(0, left - (Date.now() - startedAt));
+        startedAt = Date.now();
+      };
+      el.addEventListener("mouseenter", pause);
+      el.addEventListener("mouseleave", resume);
+      el.addEventListener("focusin", pause);
+      el.addEventListener("focusout", resume);
+      resume();
+    }
     return remove;
   }
 
